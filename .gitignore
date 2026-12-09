@@ -1,0 +1,17 @@
+# Maven output, including the lexer ANTLR generates from the grammar.
+# Never commit it: it is rebuilt from the .g4 file on every build, and committing generated
+# code causes merge conflicts between teammates.
+target/
+
+# VS Code: share only the recommended extensions, not personal files
+.vscode/*
+!.vscode/extensions.json
+
+# Other IDEs and OS files
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db

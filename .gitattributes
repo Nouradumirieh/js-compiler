@@ -1,0 +1,11 @@
+# Line endings must be identical on every laptop.
+# This matters for this project in particular: the lexer reports line/column positions, and
+# a backslash followed by a newline (string continuation) behaves differently with CRLF vs LF.
+# Windows teammates would otherwise get different results from Mac/Linux ones.
+
+* text=auto
+*.g4       text eol=lf
+*.java     text eol=lf
+*.md       text eol=lf
+*.xml      text eol=lf
+samples/** text eol=lf
