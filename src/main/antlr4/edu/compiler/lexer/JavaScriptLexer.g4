@@ -97,18 +97,17 @@ KW_PRIVATE     : 'private';
 KW_PROTECTED   : 'protected';
 KW_PUBLIC      : 'public';
 KW_STATIC      : 'static';
-
 // Contextual keywords
 // These can also be used as identifiers in appropriate contexts.
 
-// KW_ASYNC       : 'async';
-// KW_OF          : 'of';
-// KW_AS          : 'as';
-// KW_FROM        : 'from';
-// KW_GET         : 'get';
-// KW_SET         : 'set';
-// KW_META        : 'meta';
-// KW_TARGET      : 'target';
+KW_ASYNC       : 'async';
+KW_OF          : 'of';
+KW_AS          : 'as';
+KW_FROM        : 'from';
+KW_GET         : 'get';
+KW_SET         : 'set';
+KW_META        : 'meta';
+KW_TARGET      : 'target';
 
 
 // BOOLEAN AND NULL LITERALS
