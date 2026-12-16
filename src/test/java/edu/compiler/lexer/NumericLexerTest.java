@@ -87,4 +87,75 @@ class NumericLexerTest {
         assertTrue(result.tokens().isEmpty(),
                 "Invalid number produced tokens: " + input);
     }
+
+
+    // Additional valid numeric edge cases
+
+    @ParameterizedTest
+    @CsvSource({
+        "0n, BIGINT",
+        "0x0n, BIGINT",
+        "0b0n, BIGINT",
+        "0o0n, BIGINT",
+        "1_000.5_0, FLOAT",
+        "1e1_0, FLOAT",
+        ".1_5, FLOAT",
+        "0XFF, HEX_NUMBER",
+        "0B101, BINARY_NUMBER",
+        "0O77, OCTAL_NUMBER"
+    })
+    void validNumericEdgeCases(
+            String input, String expectedToken) {
+
+        LexicalAnalysisResult result =
+                analyzer.analyze(input);
+
+        assertTrue(result.errors().isEmpty(),
+                "Unexpected error: " + input);
+
+        assertEquals(1, result.tokens().size(),
+                "Unexpected token count: " + input);
+
+        assertEquals(input,
+                result.tokens().get(0).lexeme());
+
+        assertEquals(expectedToken,
+                result.tokens().get(0).tokenName());
+    }
+
+    // Additional invalid numeric edge cases
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+        "123nabc",
+        "123\u00E9",
+        "123\u0645\u062A\u063A\u064A\u0631",
+        "0xFF$",
+        "0b101$",
+        "0o77$",
+        "1e+3abc",
+        ".5e+2abc",
+        "0x_FF",
+        "0b_101",
+        "0o_77",
+        "1e2__3",
+        "1.2__3",
+        "0xFFnabc",
+        "123n_"
+    })
+    void invalidNumericEdgeCases(String input) {
+
+        LexicalAnalysisResult result =
+                analyzer.analyze(input);
+
+        assertEquals(1, result.errors().size(),
+                "Expected one lexical error: " + input
+                + " | Tokens: " + result.tokens()
+                + " | Errors: " + result.errors());
+
+        assertTrue(result.tokens().isEmpty(),
+                "Invalid number produced tokens: "
+                + input + " | Tokens: " + result.tokens());
+    }
+
 }
