@@ -141,4 +141,40 @@ class ArrayParserTest {
             tree.toStringTree(parser)
         );
     }
+
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+        "[,,,]",
+        "[,,1,,2,,]",
+        "[...arr,]",
+        "[...arr,,]",
+        "[,...arr]",
+        "[...arr,,...other]",
+        "[...[]]",
+        "[[], [], []]",
+        "[{}, {a: 1}]",
+        "[1, {items: [2, 3]}, ...arr]",
+        "[0n, 0xFFn, .5]",
+        "[0123, 08, 007]"
+    })
+    void validArrayEdgeCases(String input) {
+        checkArray(input, true);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+        "[...,...arr]",
+        "[......arr]",
+        "[...arr 1]",
+        "[1, ...]",
+        "[1,,2 3]",
+        "[[1], [2]",
+        "[123\u00E9]",
+        "[1e+3abc]"
+    })
+    void invalidArrayEdgeCases(String input) {
+        checkArray(input, false);
+    }
+
 }

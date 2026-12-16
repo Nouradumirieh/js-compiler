@@ -233,4 +233,48 @@ class DestructuringParserTest {
             tree.toStringTree(parser)
         );
     }
+
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+        "[,,...rest]",
+        "[a = 0n, b = 08]",
+        "[a = {}, b = []]",
+        "[...[a, ...rest]]",
+        "[...{length}]",
+        "[{name = \"Unknown\"}, ...rest]",
+        "[[a = 10], {b = 20}]",
+        "{class: value, return: result}",
+        "{[true]: value}",
+        "{123n: value}",
+        "{name = null, ...rest}",
+        "{items: [a, b] = []}",
+        "{user: {name} = {}}",
+        "{a: first, a: second}"
+    })
+    void validDestructuringEdgeCases(String input) {
+        checkPattern(input, true);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+        "[...rest,,]",
+        "[...rest, ...other]",
+        "[...[a] = []]",
+        "[a = 123\u00E9]",
+        "[...123]",
+        "{...rest,,}",
+        "{...rest, age}",
+        "{...rest = {}}",
+        "{...[a, b]}",
+        "{true}",
+        "{123}",
+        "{[key]}",
+        "{age: false}",
+        "{age: userAge =}"
+    })
+    void invalidDestructuringEdgeCases(String input) {
+        checkPattern(input, false);
+    }
+
 }

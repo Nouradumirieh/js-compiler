@@ -195,4 +195,44 @@ class ObjectParserTest {
             tree.toStringTree(parser)
         );
     }
+
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+        "{if: 1, else: 2}",
+        "{return: 10}",
+        "{123n: 10}",
+        "{0123: 1, 08: 2}",
+        "{'': 1}",
+        "{café: 20}",
+        "{\u0627\u0633\u0645: 10}",
+        "{[true]: 1}",
+        "{[null]: 2}",
+        "{...obj,}",
+        "{...{}, ...other}",
+        "{a: [], b: {}}",
+        "{a: [{b: [1, 2]}]}",
+        "{a: 1, a: 2}"
+    })
+    void validObjectEdgeCases(String input) {
+        checkObject(input, true);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+        "{...obj,,}",
+        "{...obj ...other}",
+        "{123}",
+        "{\"name\"}",
+        "{[key]}",
+        "{name:: 10}",
+        "{a: 123\u00E9}",
+        "{a: 1e+3abc}",
+        "{true}",
+        "{null}"
+    })
+    void invalidObjectEdgeCases(String input) {
+        checkObject(input, false);
+    }
+
 }
