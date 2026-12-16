@@ -61,11 +61,16 @@ variableDeclarationList
     ;
 
 constVariableDeclaration
-    : bindingIdentifier OP_ASSIGN assignmentExpression
+    : bindingTarget OP_ASSIGN assignmentExpression
     ;
 
 variableDeclaration
-    : bindingIdentifier (OP_ASSIGN assignmentExpression)?
+    : bindingTarget (OP_ASSIGN assignmentExpression)?
+    ;
+
+bindingTarget
+    : bindingIdentifier
+    | bindingPattern
     ;
 
 bindingIdentifier
@@ -82,7 +87,7 @@ formalParameters
     ;
 
 formalParameter
-    : PUNCT_ELLIPSIS? bindingIdentifier (OP_ASSIGN assignmentExpression)?
+    : PUNCT_ELLIPSIS? bindingTarget (OP_ASSIGN assignmentExpression)?
     ;
 
 classDeclaration
@@ -100,13 +105,12 @@ classElement
     ;
 
 propertyName
-    : IDENTIFIER
+    : identifierName
     | PRIVATE_IDENTIFIER
     | STRING_SINGLE
     | STRING_DOUBLE
-    | INTEGER
-    | PUNCT_OPEN_BRACKET expression PUNCT_CLOSE_BRACKET
-    | KW_STATIC
+    | numericLiteral
+    | computedPropertyName
     ;
 
 ifStatement
@@ -305,7 +309,7 @@ primaryExpression
     | PRIVATE_IDENTIFIER
     | BOOLEAN
     | KW_NULL
-    | INTEGER | FLOAT | HEX_NUMBER | OCTAL_NUMBER | BINARY_NUMBER | BIGINT
+    | numericLiteral
     | STRING_SINGLE | STRING_DOUBLE
     | KW_THIS | KW_SUPER
     | PUNCT_OPEN_PAREN expression PUNCT_CLOSE_PAREN
@@ -316,11 +320,16 @@ primaryExpression
     ;
 
 arrayLiteral
-    : PUNCT_OPEN_BRACKET (assignmentExpression (PUNCT_COMMA assignmentExpression)* PUNCT_COMMA?)? PUNCT_CLOSE_BRACKET
+    : PUNCT_OPEN_BRACKET (arrayElement? PUNCT_COMMA)* arrayElement? PUNCT_CLOSE_BRACKET
+    ;
+
+// ---- Array Literals - Member 2 ----
+arrayElement
+    : PUNCT_ELLIPSIS? assignmentExpression
     ;
 
 objectLiteral
-    : PUNCT_LBRACE (propertyDefinition (PUNCT_COMMA propertyDefinition)* PUNCT_COMMA?)? PUNCT_RBRACE
+    : PUNCT_LBRACE (objectProperty (PUNCT_COMMA objectProperty)* PUNCT_COMMA?)? PUNCT_RBRACE
     ;
 
 templateLiteral
@@ -342,6 +351,75 @@ templatePart
     ;
 
 propertyDefinition
-    : propertyName (PUNCT_COLON assignmentExpression)?
+    : objectProperty
+    ;
+
+// ---- Numeric Literals - Member 2 ----
+numericLiteral
+    : INTEGER | FLOAT | HEX_NUMBER | OCTAL_NUMBER | BINARY_NUMBER | BIGINT
+    | LEGACY_OCTAL | LEGACY_DECIMAL
+    ;
+
+objectProperty
+    : propertyName PUNCT_COLON assignmentExpression
     | PUNCT_ELLIPSIS assignmentExpression
+    | identifierReference
+    ;
+
+// ---- Object Literals - Member 2 ----
+computedPropertyName
+    : PUNCT_OPEN_BRACKET expression PUNCT_CLOSE_BRACKET
+    ;
+
+identifierReference
+    : IDENTIFIER
+    ;
+
+identifierName
+    : IDENTIFIER
+    | KW_BREAK | KW_CASE | KW_CATCH | KW_CLASS | KW_CONST | KW_CONTINUE
+    | KW_DEBUGGER | KW_DEFAULT | KW_DELETE | KW_DO | KW_ELSE | KW_EXPORT
+    | KW_EXTENDS | KW_FINALLY | KW_FOR | KW_FUNCTION | KW_IF | KW_IMPORT
+    | KW_IN | KW_INSTANCEOF | KW_NEW | KW_RETURN | KW_SUPER | KW_SWITCH
+    | KW_THIS | KW_THROW | KW_TRY | KW_TYPEOF | KW_VAR | KW_VOID | KW_WHILE
+    | KW_WITH | KW_ENUM | KW_AWAIT | KW_YIELD | KW_LET | KW_IMPLEMENTS
+    | KW_INTERFACE | KW_PACKAGE | KW_PRIVATE | KW_PROTECTED | KW_PUBLIC
+    | KW_STATIC | KW_NULL | BOOLEAN
+    ;
+
+bindingPattern
+    : arrayBindingPattern
+    | objectBindingPattern
+    ;
+
+// ---- Destructuring - Member 2 ----
+bindingElement
+    : bindingTarget initializer?
+    ;
+
+initializer
+    : OP_ASSIGN assignmentExpression
+    ;
+
+arrayBindingPattern
+    : PUNCT_OPEN_BRACKET (bindingElement? PUNCT_COMMA)* (bindingElement | arrayBindingRestElement)? PUNCT_CLOSE_BRACKET
+    ;
+
+// ---- Array Binding Patterns ----
+arrayBindingRestElement
+    : PUNCT_ELLIPSIS bindingTarget
+    ;
+
+objectBindingPattern
+    : PUNCT_LBRACE ((bindingProperty PUNCT_COMMA)* (bindingProperty | objectBindingRestProperty)?)? PUNCT_RBRACE
+    ;
+
+// ---- Object Binding Patterns ----
+bindingProperty
+    : propertyName PUNCT_COLON bindingElement
+    | bindingIdentifier initializer?
+    ;
+
+objectBindingRestProperty
+    : PUNCT_ELLIPSIS bindingIdentifier
     ;

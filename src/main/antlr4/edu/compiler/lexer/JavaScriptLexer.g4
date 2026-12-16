@@ -204,13 +204,13 @@ INTEGER
 
 
 // Examples: 0123, 007, 00
-// Legacy octal - allowed only outside Strict Mode
+// Legacy octal - accepted by the project; Strict Mode is not enforced.
 LEGACY_OCTAL
     : '0' [0-7]+
     ;
 
 // Examples: 08, 089, 0128
-// Legacy decimal - allowed only outside Strict Mode
+// Legacy decimal - accepted by the project; Strict Mode is not enforced.
 LEGACY_DECIMAL
     : '0' [0-9]* [89] [0-9]*
     ;
@@ -277,20 +277,28 @@ HELPER_INVALID_NUMBER
     | '.' DIGITS [eE] [+-]?
 
 
-    // Examples: 123abc, 12abc
-    | DIGITS [a-zA-Z$] [a-zA-Z0-9_$]*
+    // Examples: 123abc, 123é, 123متغير
+    | DIGITS ID_START_CHAR ID_CONTINUE_CHAR*
 
     // Examples: 1.2abc, 12.5hello
     | DECIMAL_INTEGER '.' DIGITS
-      [a-zA-Z$] [a-zA-Z0-9_$]*
+      ID_START_CHAR ID_CONTINUE_CHAR*
 
     // Examples: .5abc, .25hello
     | '.' DIGITS
-      [a-zA-Z$] [a-zA-Z0-9_$]*
+      ID_START_CHAR ID_CONTINUE_CHAR*
 
     // Examples: 1.2e+3abc, 1.5e2hello
-    | DECIMAL_INTEGER '.' DIGITS EXPONENT
-      [a-zA-Z$] [a-zA-Z0-9_$]*
+    | DECIMAL_INTEGER '.' DIGITS? EXPONENT
+      ID_START_CHAR ID_CONTINUE_CHAR*
+
+    // Examples: 1e+3abc, 12e2hello
+    | DECIMAL_INTEGER EXPONENT
+      ID_START_CHAR ID_CONTINUE_CHAR*
+
+    // Examples: .5e+2abc, .25e3hello
+    | '.' DIGITS EXPONENT
+      ID_START_CHAR ID_CONTINUE_CHAR*
 
 
     // Examples: 0123.5, 007.2, 08.5
