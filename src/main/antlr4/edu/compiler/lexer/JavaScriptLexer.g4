@@ -357,9 +357,9 @@ STRING_DOUBLE:
 // ---- 4. Comments --------------------------------------------------------------------
 
 
-SINGLE_LINE_COMMENT: '//' ~[\r\n]*;
+SINGLE_LINE_COMMENT: '//' ~[\r\n]* -> channel(HIDDEN);
 
-MULTI_LINE_COMMENT: '/*' .*? '*/';
+MULTI_LINE_COMMENT: '/*' .*? '*/' -> channel(HIDDEN);
 // UNTERMINATED multi-line comment: `/*` that never gets its `*/`.
 HELPER_UNTERMINATED_COMMENT
     : '/*' ( ~[*] | '*'+ ~[*/] )* '*'* EOF

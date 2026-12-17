@@ -16,6 +16,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <antlr.version>4.13.2</antlr.version>
         <junit.version>5.10.2</junit.version>
+        <exec.mainClass>edu.compiler.app.Main</exec.mainClass>
     </properties>
 
     <dependencies>
@@ -31,6 +32,12 @@
             <artifactId>junit-jupiter</artifactId>
             <version>${junit.version}</version>
             <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.antlr</groupId>
+            <artifactId>antlr4</artifactId>
+            <version>${antlr.version}</version>
         </dependency>
     </dependencies>
 
@@ -66,7 +73,8 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.5.0</version>
                 <configuration>
-                    <mainClass>edu.compiler.app.Main</mainClass>
+                    <!-- <mainClass>edu.compiler.app.Main</mainClass> -->
+                    <mainClass>${exec.mainClass}</mainClass>
                 </configuration>
             </plugin>
         </plugins>

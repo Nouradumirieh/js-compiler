@@ -211,6 +211,11 @@ comment
     | MULTI_LINE_COMMENT
     ;
 
+stringLiteral
+    : STRING_SINGLE
+    | STRING_DOUBLE
+    ;
+
 // Expressions are split into precedence levels. Assignment and exponentiation
 // associate to the right; the other binary levels associate to the left.
 expression
@@ -347,7 +352,11 @@ templatePart
     : TEMPLATE_TEXT
     | TEMPLATE_ESCAPE
     | TEMPLATE_DOLLAR
-    | TEMPLATE_EXPR_START expression PUNCT_RBRACE
+    | templateSubstitution
+    ;
+
+templateSubstitution
+    : TEMPLATE_EXPR_START expression PUNCT_RBRACE
     ;
 
 propertyDefinition
