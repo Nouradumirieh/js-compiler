@@ -13,13 +13,50 @@ program
     ;
 
 statement
-    : variableStatement
+    : blockStatement
+    | variableStatement
     | functionDeclaration
     | asyncFunctionDeclaration
     | classDeclaration
     | returnStatement
+    | ifStatement
+    | iterationStatement
+    | switchStatement
+    | tryStatement
+    | breakStatement
+    | continueStatement
+    | throwStatement
+    | debuggerStatement
+    | emptyStatement
     | expressionStatement
+    | labelledStatement
+    | withStatement
     ;
+
+blockStatement : PUNCT_LBRACE statement* PUNCT_RBRACE;
+emptyStatement : PUNCT_SEMI_COLON;
+withStatement : KW_WITH PUNCT_OPEN_PAREN expression PUNCT_CLOSE_PAREN statement;
+labelledStatement : IDENTIFIER PUNCT_COLON statement;
+ifStatement : KW_IF PUNCT_OPEN_PAREN expression PUNCT_CLOSE_PAREN statement (KW_ELSE statement)?;
+iterationStatement : whileStatement | doWhileStatement | forStatement;
+whileStatement : KW_WHILE PUNCT_OPEN_PAREN expression PUNCT_CLOSE_PAREN statement;
+doWhileStatement : KW_DO statement KW_WHILE PUNCT_OPEN_PAREN expression PUNCT_CLOSE_PAREN PUNCT_SEMI_COLON;
+forStatement
+    : KW_FOR PUNCT_OPEN_PAREN forInitializer? PUNCT_SEMI_COLON expression? PUNCT_SEMI_COLON expression? PUNCT_CLOSE_PAREN statement
+    | KW_FOR PUNCT_OPEN_PAREN forBinding (KW_IN | KW_OF) expression PUNCT_CLOSE_PAREN statement
+    ;
+forInitializer : (KW_VAR | KW_LET | KW_CONST) variableDeclarator (PUNCT_COMMA variableDeclarator)* | expression;
+forBinding : (KW_VAR | KW_LET | KW_CONST) bindingTarget | expression;
+switchStatement : KW_SWITCH PUNCT_OPEN_PAREN expression PUNCT_CLOSE_PAREN PUNCT_LBRACE caseClause* defaultClause? caseClause* PUNCT_RBRACE;
+caseClause : KW_CASE expression PUNCT_COLON statement*;
+defaultClause : KW_DEFAULT PUNCT_COLON statement*;
+breakStatement : KW_BREAK IDENTIFIER? PUNCT_SEMI_COLON;
+continueStatement : KW_CONTINUE IDENTIFIER? PUNCT_SEMI_COLON;
+throwStatement : KW_THROW expression PUNCT_SEMI_COLON;
+debuggerStatement : KW_DEBUGGER PUNCT_SEMI_COLON;
+tryStatement : KW_TRY blockStatement catchClause? finallyClause?;
+catchClause : KW_CATCH (PUNCT_OPEN_PAREN bindingIdentifier PUNCT_CLOSE_PAREN)? blockStatement;
+finallyClause : KW_FINALLY blockStatement;
 
 
 // ======================================================
@@ -237,11 +274,11 @@ expression
     | expression OP_NULLISH_COALESCING expression                                 # NullishExpr
     // ---- level 11: ternary (right)
     | <assoc=right> expression PUNCT_QUESTION expression PUNCT_COLON expression   # TernaryExpr
-    // ---- level 12: assignment (right)
-    | <assoc=right> expression assignmentOperator expression                      # AssignExpr
-    // ---- lowest: yield and arrow functions
+    // ---- yield and arrow functions (higher than assignment in JS)
     | KW_YIELD (OP_MULTIPLY expression | expression)?                             # YieldExpr
     | arrowFunction                                                               # ArrowExpr
+    // ---- level 12: assignment (right)
+    | <assoc=right> expression assignmentOperator expression                      # AssignExpr
     // ---- operands (no left recursion)
     | newExpression                                                               # NewExpr
     | KW_SUPER arguments                                                          # SuperCallExpr
@@ -290,6 +327,7 @@ primaryExpression
     | arrayLiteral
     | numericLiteral
     | stringLiteral
+    | templateLiteral
     | functionExpression
     | asyncFunctionExpression
     | superProperty
@@ -311,6 +349,22 @@ numericLiteral
 stringLiteral
     : STRING_SINGLE
     | STRING_DOUBLE
+    ;
+
+// ---- Template literals - Member 3 ----
+templateLiteral
+    : TEMPLATE_START templatePart* TEMPLATE_END
+    ;
+
+templatePart
+    : TEMPLATE_TEXT
+    | TEMPLATE_ESCAPE
+    | TEMPLATE_DOLLAR
+    | templateSubstitution
+    ;
+
+templateSubstitution
+    : TEMPLATE_EXPR_START expression PUNCT_RBRACE
     ;
 
 

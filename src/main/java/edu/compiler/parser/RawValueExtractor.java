@@ -2,6 +2,7 @@ package edu.compiler.parser;
 
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.misc.Interval;
+import edu.compiler.lexer.JavaScriptParser;
 
 public class RawValueExtractor {
 

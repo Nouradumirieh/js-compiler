@@ -1,6 +1,7 @@
 
 package edu.compiler.parser;
 
+import edu.compiler.lexer.JavaScriptParser;
 import edu.compiler.lexer.JavaScriptLexer;
 import edu.compiler.lexer.LexerFactory;
 import edu.compiler.errors.LexicalErrorCollector;

@@ -1,6 +1,7 @@
 
 package edu.compiler.parser;
 
+import edu.compiler.lexer.JavaScriptParser;
 import edu.compiler.lexer.JavaScriptLexer;
 import edu.compiler.lexer.LexerFactory;
 import edu.compiler.errors.LexicalErrorCollector;
@@ -160,7 +161,7 @@ class ObjectParserTest {
             "(objectLiteral { "
             + "(objectProperty "
             + "(propertyName (identifierName age)) "
-            + ": (expression (numericLiteral 20))) })",
+            + ": (expression (primaryExpression (numericLiteral 20)))) })",
             tree.toStringTree(parser)
         );
     }
@@ -188,10 +189,10 @@ class ObjectParserTest {
             "(objectLiteral { "
             + "(objectProperty "
             + "(propertyName (identifierName a)) : "
-            + "(expression (objectLiteral { "
+            + "(expression (primaryExpression (objectLiteral { "
             + "(objectProperty "
             + "(propertyName (identifierName b)) : "
-            + "(expression (numericLiteral 1))) }))) })",
+            + "(expression (primaryExpression (numericLiteral 1)))) })))) })",
             tree.toStringTree(parser)
         );
     }

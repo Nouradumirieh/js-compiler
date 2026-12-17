@@ -1,6 +1,7 @@
 
 package edu.compiler.parser;
 
+import edu.compiler.lexer.JavaScriptParser;
 import edu.compiler.lexer.JavaScriptLexer;
 import edu.compiler.lexer.LexerFactory;
 import edu.compiler.errors.LexicalErrorCollector;
@@ -135,9 +136,9 @@ class ArrayParserTest {
 
         assertEquals(
             "(arrayLiteral [ (arrayElement "
-            + "(expression (arrayLiteral [ "
-            + "(arrayElement (expression "
-            + "(numericLiteral 1))) ]))) ])",
+            + "(expression (primaryExpression (arrayLiteral [ "
+            + "(arrayElement (expression (primaryExpression "
+            + "(numericLiteral 1)))) ])))) ])",
             tree.toStringTree(parser)
         );
     }

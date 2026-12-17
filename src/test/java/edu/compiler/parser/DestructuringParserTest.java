@@ -1,6 +1,7 @@
 
 package edu.compiler.parser;
 
+import edu.compiler.lexer.JavaScriptParser;
 import edu.compiler.lexer.JavaScriptLexer;
 import edu.compiler.lexer.LexerFactory;
 import edu.compiler.errors.LexicalErrorCollector;
@@ -198,9 +199,9 @@ class DestructuringParserTest {
         assertEquals(
             "(bindingPattern (arrayBindingPattern [ "
             + "(bindingElement (bindingTarget "
-            + "(bindingIdentifier a))) , "
+            + "(bindingIdentifier (nonStrictClassicIdentifier a)))) , "
             + "(bindingElement (bindingTarget "
-            + "(bindingIdentifier b))) ]))",
+            + "(bindingIdentifier (nonStrictClassicIdentifier b)))) ]))",
             tree.toStringTree(parser)
         );
     }
@@ -229,7 +230,7 @@ class DestructuringParserTest {
             + "(bindingProperty "
             + "(propertyName (identifierName name)) : "
             + "(bindingElement (bindingTarget "
-            + "(bindingIdentifier userName)))) }))",
+            + "(bindingIdentifier (nonStrictClassicIdentifier userName))))) }))",
             tree.toStringTree(parser)
         );
     }
